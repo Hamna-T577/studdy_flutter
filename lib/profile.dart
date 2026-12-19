@@ -19,9 +19,12 @@ class _profileState extends State<profile> {
   TextEditingController searchController = TextEditingController();
   String searchText = "";
   Joke? _currentProfile;
+  String serverUrl = "";
 
   Future<List<Joke>> _getJokes() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    serverUrl = Uri.parse(prefs.getString("ip")!).origin;
     String b = prefs.getString("lid").toString();
     String foodimage="";
     var data =
@@ -116,6 +119,26 @@ class _profileState extends State<profile> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
 
+                                // Display Profile Picture
+
+                                Center(
+                                  child: ClipOval(
+                                    child: Image.network(
+                                      '$serverUrl${i.photo}',
+                                      width: 120,
+                                      height: 120,
+                                      fit: BoxFit.cover,
+
+                                      errorBuilder: (context, error, stackTrace) {
+                                        return CircleAvatar(
+                                          radius: 60,
+                                          child: Icon(Icons.person, size: 60),
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                ),
+
                                 SizedBox(height: 10),
 
                             _buildRow(
@@ -140,7 +163,8 @@ class _profileState extends State<profile> {
                                 _buildRow(
                                   "Post:",
                                   i.post.toString(),
-                                ), _buildRow(
+                                ),
+                                _buildRow(
                                   "Pin:",
                                   i.pin.toString(),
                                 ),

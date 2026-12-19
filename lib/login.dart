@@ -44,6 +44,7 @@ class _loginState extends State<login> {
           },);
           var decoded=jsonDecode(data.body);
           if (decoded['status']=='ok'){
+            SharedPreferences sh=await SharedPreferences.getInstance();
             await sh.setString('uid', decoded['uid'].toString());
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('loginned suggessfully')));
             Navigator.push(context, MaterialPageRoute(builder: (context)=>user_home()));

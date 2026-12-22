@@ -6,6 +6,7 @@ import 'package:studdy/change_password.dart';
 import 'package:studdy/profile.dart';
 import 'package:studdy/view_grp.dart';
 import 'package:studdy/view_material.dart';
+import 'package:studdy/view_study_plan.dart';
 import 'package:studdy/view_subject.dart';
 import 'package:studdy/view_tips.dart';
 
@@ -49,6 +50,12 @@ class _user_homeState extends State<user_home> {
           ListTile(title: Text('view grp'),onTap: (){
             Navigator.push(context, MaterialPageRoute(builder: (context)=>view_grp()));
           },),
+
+
+          ListTile(title: Text('ViewStudyPlanState'),onTap: (){
+            Navigator.push(context, MaterialPageRoute(builder: (context)=>ViewStudyPlan_all()));
+          },),
+
 
           ListTile(title: Text('Add Feedback'),onTap: (){
             Navigator.push(context, MaterialPageRoute(builder: (context)=>feedback()));

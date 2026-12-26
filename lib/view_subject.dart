@@ -7,6 +7,7 @@ import 'package:studdy/add_study_plan.dart';
 import 'package:studdy/profile.dart';
 import 'package:studdy/userhome.dart';
 
+import 'ViewStudyPlan_all.dart';
 import 'add_material.dart';
 import 'edit_subject.dart';
 class view_subject extends StatefulWidget {
@@ -158,7 +159,10 @@ ElevatedButton(onPressed: () async {
                                   // SharedPreferences sh=await SharedPreferences.getInstance();
                                   // await sh.setString('uid', decoded['uid']).toString();
                                   Navigator.push(context, MaterialPageRoute(builder: (context)=>add_study_plan(subject:i.subject_id)));
-                                }, child: Text('Add study hrs'))
+                                }, child: Text('Add study hrs')),
+
+
+
 
 
                               ],

@@ -10,6 +10,7 @@ import 'package:studdy/view_study_plan.dart';
 import 'package:studdy/view_subject.dart';
 import 'package:studdy/view_tips.dart';
 
+import 'ViewStudyPlan_all.dart';
 import 'add_subject.dart';
 class user_home extends StatefulWidget {
   const user_home({super.key});
@@ -50,11 +51,12 @@ class _user_homeState extends State<user_home> {
           ListTile(title: Text('view grp'),onTap: (){
             Navigator.push(context, MaterialPageRoute(builder: (context)=>view_grp()));
           },),
-
-
-          ListTile(title: Text('ViewStudyPlanState'),onTap: (){
+          ListTile(title: Text('view all study plan'),onTap: (){
             Navigator.push(context, MaterialPageRoute(builder: (context)=>ViewStudyPlan_all()));
           },),
+
+
+
 
 
           ListTile(title: Text('Add Feedback'),onTap: (){

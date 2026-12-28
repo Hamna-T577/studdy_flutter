@@ -21,7 +21,7 @@ class second extends StatefulWidget {
 }
 
 class _secondState extends State<second> {
-  final ip=TextEditingController(text: '192.168.29.77');
+  final ip=TextEditingController(text: '192.168.1.5');
   @override
   Widget build(BuildContext context) {
     return Scaffold(
